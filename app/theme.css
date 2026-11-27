@@ -4,9 +4,11 @@
   --primary-color: #e2e2e8;
   --primary-color-low: #c7c4d7;
   --secondary-color: #8083ff;
+  --secondary-color-light: #c0c1ff;
   --error-color: #ef4444;
   --link-color: #c0c1ff;
   --error-background-color: #93000a;
+  --border-color: #464554;
 
   --button-primary-background: #8083ff;
   --button-primary-foreground: #0d0096;

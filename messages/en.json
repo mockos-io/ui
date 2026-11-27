@@ -83,5 +83,10 @@
   "TEXT_INPUT": {
     "SHOW": "Show password",
     "HIDE": "Hide password"
+  },
+  "HEADER": {
+    "PROJECTS": "Projects",
+    "ENDPOINTS": "Endpoints",
+    "MEMBERS": "Members"
   }
 }
