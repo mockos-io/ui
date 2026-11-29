@@ -41,4 +41,6 @@
   --toast-error-color: color-mix(in srgb, #ffb4ab 90%, transparent);
 
   --divider-color: #333539;
+
+  --sidenav-background: #1a1c20;
 }

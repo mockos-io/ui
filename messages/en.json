@@ -88,5 +88,12 @@
     "PROJECTS": "Projects",
     "ENDPOINTS": "Endpoints",
     "MEMBERS": "Members"
+  },
+  "PROJECTS": {
+    "TITLE": "Projects",
+    "ALL": "All projects",
+    "RECENT": "Recent",
+    "STARRED": "Starred",
+    "FORKED": "Forked"
   }
 }
