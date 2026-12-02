@@ -44,4 +44,11 @@
 
   --sidenav-background: #1a1c20;
   --sidenav-selected-background: color-mix(in srgb, #8083ff 20%, transparent);
+
+  --avatar-card-background: #282a2e;
+  --avatar-card-background-transparent: color-mix(
+    in srgb,
+    var(--avatar-card-background) 50%,
+    transparent
+  );
 }
