@@ -45,6 +45,7 @@ export * from './googleLoginRequest';
 export * from './googleLoginUrl';
 export * from './importContractRequest';
 export * from './importMode';
+export * from './invitation';
 export * from './inviteMemberRequest';
 export * from './loginRequest';
 export * from './member';
