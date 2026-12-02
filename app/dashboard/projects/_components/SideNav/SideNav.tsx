@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useProjects } from "@/app/dashboard/projects/context/ProjectsContext";
+import Button from "@/components/Button";
 import { projectsSidenavFilters } from "@/constants/projects.constans";
 
 export default function SideNav() {
@@ -27,13 +28,13 @@ export default function SideNav() {
         onClick={() => router.push("/")}
       />
 
-      <div className="w-full flex flex-col gap-2 pt-10">
+      <div className="w-full grow overflow-auto flex flex-col gap-2 pt-10 text-[1rem] text-(--secondary-color-light)">
         {projectsSidenavFilters.map((filter) => (
           <button
             key={filter.id}
             type="button"
-            className="w-full h-10 flex gap-4 items-center border-r-4 "
-            onClick={() => {}}
+            className={`w-full pl-4 pr-2 h-10 flex gap-4 items-center ${filter.id === selectedSidenavFilter ? "border-r-4 rounded-sm bg-(--sidenav-selected-background)" : ""}`}
+            onClick={() => setSelectedSidenavFilter(filter.id)}
           >
             <Image
               className="h-5 w-5"
@@ -45,6 +46,12 @@ export default function SideNav() {
             <span>{t(filter.title)}</span>
           </button>
         ))}
+      </div>
+
+      <div className="w-full px-2 flex justify-center items-center">
+        <Button className="w-full" variant="primary-light">
+          {t("PROJECTS.NEW_PROJECT")}
+        </Button>
       </div>
     </aside>
   );

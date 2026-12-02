@@ -17,6 +17,16 @@
   background-color: var(--button-primary-hover);
 }
 
+.primary-light {
+  border-color: transparent;
+  background-color: var(--button-primary-background);
+  color: var(--primary-color);
+}
+
+.primary-light:hover {
+  background-color: var(--button-primary-hover);
+}
+
 .secondary {
   border: 1px solid var(--button-secondary-border);
   background-color: var(--button-secondary-background);

@@ -94,6 +94,7 @@
     "ALL": "All projects",
     "RECENT": "Recent",
     "STARRED": "Starred",
-    "FORKED": "Forked"
+    "FORKED": "Forked",
+    "NEW_PROJECT": "+ New Project"
   }
 }

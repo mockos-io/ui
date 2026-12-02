@@ -43,4 +43,5 @@
   --divider-color: #333539;
 
   --sidenav-background: #1a1c20;
+  --sidenav-selected-background: color-mix(in srgb, #8083ff 20%, transparent);
 }
