@@ -75,4 +75,5 @@ export * from './token';
 export * from './tokenList';
 export * from './unauthorizedResponse';
 export * from './updateCustomCodeRequest';
+export * from './user';
 export * from './verifyTokenRequest';
