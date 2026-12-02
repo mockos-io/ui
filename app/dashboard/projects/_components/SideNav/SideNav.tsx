@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAuth } from "@/app/dashboard/_context/AuthContext";
+import CreateProjectDialog from "@/app/dashboard/projects/_components/CreateProjectDialog";
 import { useProjects } from "@/app/dashboard/projects/_context/ProjectsContext";
 import Avatar from "@/components/Avatar";
 import Button from "@/components/Button";
+import Dialog from "@/components/Dialog";
 import Divider from "@/components/Divider";
 import { projectsSidenavFilters } from "@/constants/projects.constans";
 
@@ -15,9 +17,14 @@ export default function SideNav() {
   const t = useTranslations();
   const router = useRouter();
   const { user } = useAuth();
-  const { selectedSidenavFilter, setSelectedSidenavFilter } = useProjects();
+  const {
+    selectedSidenavFilter,
+    setSelectedSidenavFilter,
+    setSelectedProjectId,
+  } = useProjects();
 
   const [collapsed, setCollapsed] = useState(false);
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
 
   return (
     <aside
@@ -57,7 +64,11 @@ export default function SideNav() {
       <div
         className={`w-full ${collapsed ? "px-0" : "px-2"} flex justify-center items-center`}
       >
-        <Button className="w-full px-0!" variant="primary-light">
+        <Button
+          className="w-full px-0!"
+          variant="primary-light"
+          onClick={() => setIsCreateDialogOpen(true)}
+        >
           {!collapsed && t("PROJECTS.NEW_PROJECT")}
 
           {collapsed && (
@@ -71,6 +82,21 @@ export default function SideNav() {
           )}
         </Button>
       </div>
+
+      <Dialog
+        open={isCreateDialogOpen}
+        onClose={() => setIsCreateDialogOpen(false)}
+        title={t("PROJECTS.CREATE_TITLE")}
+        closeLabel={t("PROJECTS.CLOSE_DIALOG")}
+      >
+        <CreateProjectDialog
+          onCancel={() => setIsCreateDialogOpen(false)}
+          onCreated={(projectId) => {
+            setSelectedProjectId(projectId);
+            setIsCreateDialogOpen(false);
+          }}
+        />
+      </Dialog>
 
       {user && (
         <div
