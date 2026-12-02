@@ -1,10 +1,25 @@
 "use client";
 
-import type { Dispatch, ReactNode, SetStateAction } from "react";
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+  useContext,
+  useState,
+} from "react";
+import type { Project } from "@/api/model/project";
+import { useGetProjects } from "@/api/projects";
 import { ProjectSidenavFiltersEnum } from "@/enums/projects.enum";
 
 type ProjectsContextValue = {
+  projects: Project[];
+  isLoading: boolean;
+  isError: boolean;
+  searchText: string;
+  setSearchText: Dispatch<SetStateAction<string>>;
+  page: number;
+  setPage: Dispatch<SetStateAction<number>>;
   selectedProjectId: number | null;
   setSelectedProjectId: Dispatch<SetStateAction<number | null>>;
   selectedSidenavFilter: ProjectSidenavFiltersEnum;
@@ -14,16 +29,32 @@ type ProjectsContextValue = {
 const ProjectsContext = createContext<ProjectsContextValue | null>(null);
 
 export function ProjectsProvider({ children }: { children: ReactNode }) {
+  const [searchText, setSearchText] = useState("");
+  const [page, setPage] = useState(0);
   const [selectedProjectId, setSelectedProjectId] = useState<number | null>(
     null,
   );
-
   const [selectedSidenavFilter, setSelectedSidenavFilter] =
     useState<ProjectSidenavFiltersEnum>(ProjectSidenavFiltersEnum.ALL);
+
+  const { data, isLoading, isError } = useGetProjects({
+    search: searchText,
+    page,
+    pageSize: 20,
+  });
+
+  const projects = data?.status === 200 ? data.data.projects : [];
 
   return (
     <ProjectsContext.Provider
       value={{
+        projects,
+        isLoading,
+        isError,
+        searchText,
+        setSearchText,
+        page,
+        setPage,
         selectedProjectId,
         setSelectedProjectId,
         selectedSidenavFilter,

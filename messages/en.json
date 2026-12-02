@@ -91,6 +91,7 @@
   },
   "PROJECTS": {
     "TITLE": "Projects",
+    "SUBTITLE": "Manage your API mocks and endpoints.",
     "ALL": "All projects",
     "RECENT": "Recent",
     "STARRED": "Starred",
@@ -98,6 +99,7 @@
     "NEW_PROJECT": "+ New Project",
     "DOCS": "Docs",
     "API_STATUS": "API Status",
-    "COLLAPSE": "Collapse sidebar"
+    "COLLAPSE": "Collapse sidebar",
+    "SEARCH_PROJECTS": "Search projects..."
   }
 }
