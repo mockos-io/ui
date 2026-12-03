@@ -16,10 +16,10 @@
  *
  * OpenAPI spec version: 3.0.0
  */
-import type { Project } from './project';
+import type { ProjectListItem } from './projectListItem';
 
 export interface ProjectList {
-  projects: Project[];
+  projects: ProjectListItem[];
   /** Total number of matching projects. */
   total: number;
 }

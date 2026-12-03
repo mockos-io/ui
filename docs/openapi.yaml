@@ -1355,10 +1355,26 @@ components:
         projects:
           type: array
           items:
-            $ref: "#/components/schemas/Project"
+            $ref: "#/components/schemas/ProjectListItem"
         total:
           type: integer
           description: Total number of matching projects.
+    ProjectListItem:
+      allOf:
+        - $ref: "#/components/schemas/Project"
+        - type: object
+          required: [routesCount, role, forkedFromName]
+          properties:
+            routesCount:
+              type: integer
+              minimum: 0
+              description: Number of non-folder routes, including disabled routes.
+            role:
+              $ref: "#/components/schemas/MemberRole"
+            forkedFromName:
+              type: string
+              nullable: true
+              description: Name of the source project, or null if this project is not forked.
     CreateProjectRequest:
       type: object
       required: [name]
