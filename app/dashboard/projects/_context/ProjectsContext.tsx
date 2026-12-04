@@ -6,20 +6,22 @@ import {
   type ReactNode,
   type SetStateAction,
   useContext,
+  useMemo,
   useState,
 } from "react";
-import type { Project } from "@/api/model/project";
-import { useGetProjects } from "@/api/projects";
+import type { ProjectListItem } from "@/api/model/projectListItem";
+import { useGetProjectsInfinite } from "@/api/projects";
 import { ProjectSidenavFiltersEnum } from "@/enums/projects.enum";
 
 type ProjectsContextValue = {
-  projects: Project[];
+  projects: ProjectListItem[];
   isLoading: boolean;
   isError: boolean;
+  isFetchingNextPage: boolean;
+  hasNextPage: boolean;
+  fetchNextPage: () => void;
   searchText: string;
   setSearchText: Dispatch<SetStateAction<string>>;
-  page: number;
-  setPage: Dispatch<SetStateAction<number>>;
   selectedProjectId: number | null;
   setSelectedProjectId: Dispatch<SetStateAction<number | null>>;
   selectedSidenavFilter: ProjectSidenavFiltersEnum;
@@ -30,20 +32,44 @@ const ProjectsContext = createContext<ProjectsContextValue | null>(null);
 
 export function ProjectsProvider({ children }: { children: ReactNode }) {
   const [searchText, setSearchText] = useState("");
-  const [page, setPage] = useState(0);
   const [selectedProjectId, setSelectedProjectId] = useState<number | null>(
     null,
   );
   const [selectedSidenavFilter, setSelectedSidenavFilter] =
     useState<ProjectSidenavFiltersEnum>(ProjectSidenavFiltersEnum.ALL);
 
-  const { data, isLoading, isError } = useGetProjects({
-    search: searchText,
-    page,
-    pageSize: 20,
-  });
+  const {
+    data,
+    isLoading,
+    isError,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
+  } = useGetProjectsInfinite(
+    { search: searchText, pageSize: 20 },
+    {
+      query: {
+        initialPageParam: 0,
+        getNextPageParam: (lastPage, pages) => {
+          if (lastPage.status !== 200) return undefined;
+          const loaded = pages.reduce(
+            (count, page) =>
+              count + (page.status === 200 ? page.data.projects.length : 0),
+            0,
+          );
+          return loaded < lastPage.data.total ? pages.length : undefined;
+        },
+      },
+    },
+  );
 
-  const projects = data?.status === 200 ? data.data.projects : [];
+  const projects = useMemo(
+    () =>
+      data?.pages.flatMap((page) =>
+        page.status === 200 ? page.data.projects : [],
+      ) ?? [],
+    [data],
+  );
 
   return (
     <ProjectsContext.Provider
@@ -51,10 +77,11 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
         projects,
         isLoading,
         isError,
+        isFetchingNextPage,
+        hasNextPage: Boolean(hasNextPage),
+        fetchNextPage,
         searchText,
         setSearchText,
-        page,
-        setPage,
         selectedProjectId,
         setSelectedProjectId,
         selectedSidenavFilter,

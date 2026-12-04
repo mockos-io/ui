@@ -1,1 +1,7 @@
-{}
+{
+  "PROJECTS": {
+    "ACTIONS": "Acciones de {project}",
+    "EDIT": "Editar",
+    "DELETE": "Eliminar"
+  }
+}

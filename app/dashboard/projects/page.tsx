@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useCallback } from "react";
+import ProjectList from "@/app/dashboard/projects/_components/ProjectList";
 import SideNav from "@/app/dashboard/projects/_components/SideNav";
 import { useProjects } from "@/app/dashboard/projects/_context/ProjectsContext";
 import Divider from "@/components/Divider";
@@ -10,14 +11,13 @@ import useDebouncedState from "@/hooks/useDebouncedState";
 
 export default function Projects() {
   const t = useTranslations();
-  const { searchText, setSearchText, setPage } = useProjects();
+  const { searchText, setSearchText } = useProjects();
 
   const updateSearch = useCallback(
     (value: string) => {
-      setPage(0);
       setSearchText(value);
     },
-    [setPage, setSearchText],
+    [setSearchText],
   );
 
   const [searchValue, setSearchValue] = useDebouncedState(
@@ -49,7 +49,8 @@ export default function Projects() {
             />
           </div>
         </div>
-        <Divider />
+        <Divider className="mb-10" />
+        <ProjectList />
       </div>
     </div>
   );

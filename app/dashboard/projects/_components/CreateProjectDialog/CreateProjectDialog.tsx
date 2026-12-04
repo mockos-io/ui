@@ -6,7 +6,10 @@ import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import type { CreateProjectRequest } from "@/api/model/createProjectRequest";
-import { getGetProjectsQueryKey, usePostProjects } from "@/api/projects";
+import {
+  getGetProjectsInfiniteQueryKey,
+  usePostProjects,
+} from "@/api/projects";
 import Button from "@/components/Button";
 import TextArea from "@/components/TextArea";
 import TextInput from "@/components/TextInput";
@@ -55,7 +58,7 @@ export default function CreateProjectDialog({
         }
 
         await queryClient.invalidateQueries({
-          queryKey: getGetProjectsQueryKey(),
+          queryKey: getGetProjectsInfiniteQueryKey(),
         });
 
         showToast(t("PROJECTS.CREATE_SUCCESS"), 5000, "/success.svg");

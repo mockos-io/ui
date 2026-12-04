@@ -112,6 +112,12 @@
     "DOCS": "Docs",
     "API_STATUS": "API Status",
     "COLLAPSE": "Collapse sidebar",
-    "SEARCH_PROJECTS": "Search projects..."
+    "SEARCH_PROJECTS": "Search projects...",
+    "LOADING": "Loading projects...",
+    "NO_PROJECTS": "No projects found.",
+    "ROUTES": "Endpoints",
+    "ACTIONS": "Actions for {project}",
+    "EDIT": "Edit",
+    "DELETE": "Delete"
   }
 }

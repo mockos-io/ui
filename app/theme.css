@@ -51,4 +51,6 @@
     var(--avatar-card-background) 50%,
     transparent
   );
+
+  --card-background: #161a22;
 }
