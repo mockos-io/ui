@@ -30,14 +30,18 @@ export default function SideNav() {
     <aside
       className={`h-full flex flex-col gap-6 py-6 ${collapsed ? "w-16 px-2" : "w-[20rem] px-4"} d-flex bg-(--sidenav-background) border border-(--border-color)`}
     >
-      <Image
-        className="h-10 w-10 cursor-pointer"
-        src="/mockos-logo.svg"
-        alt="Mockos"
-        width={40}
-        height={40}
-        onClick={() => router.push("/")}
-      />
+      <div
+        className={`w-full flex ${collapsed ? "justify-center" : "justify-start"}`}
+      >
+        <Image
+          className="h-10 w-10 cursor-pointer"
+          src="/mockos-logo.svg"
+          alt="Mockos"
+          width={40}
+          height={40}
+          onClick={() => router.push("/")}
+        />
+      </div>
 
       <div className="w-full grow overflow-auto flex flex-col gap-2 pt-4 text-[1rem] text-(--secondary-color-light)">
         {projectsSidenavFilters.map((filter) => (
