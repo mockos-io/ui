@@ -7,6 +7,8 @@ type DialogProps = {
   open: boolean;
   onClose: () => void;
   title: string;
+  titleColor?: string;
+  titleIcon?: ReactNode;
   children: ReactNode;
   closeLabel?: string;
 };
@@ -15,6 +17,8 @@ export default function Dialog({
   open,
   onClose,
   title,
+  titleColor,
+  titleIcon,
   children,
   closeLabel = "Close dialog",
 }: DialogProps) {
@@ -35,7 +39,12 @@ export default function Dialog({
         aria-labelledby="dialog-title"
       >
         <div className={styles.header}>
-          <h2 className={styles.title} id="dialog-title">
+          <h2
+            className={styles.title}
+            id="dialog-title"
+            style={{ color: titleColor }}
+          >
+            {titleIcon}
             {title}
           </h2>
           <button

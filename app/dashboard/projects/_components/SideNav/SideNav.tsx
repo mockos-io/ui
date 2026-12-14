@@ -44,7 +44,7 @@ export default function SideNav() {
           <button
             key={filter.id}
             type="button"
-            className={`group w-full ${collapsed ? "justify-center" : "pl-4 pr-2"} h-10 flex gap-4 items-center cursor-pointer border-r-4 ${filter.id === selectedSidenavFilter ? "border-(--secondary-color-light)" : "border-(--sidenav-background)"}`}
+            className={`group w-full min-h-10 ${collapsed ? "justify-center" : "pl-4 pr-2"} h-10 flex gap-4 items-center cursor-pointer border-r-4 ${filter.id === selectedSidenavFilter ? "border-(--secondary-color-light)" : "border-(--sidenav-background)"}`}
             onClick={() => setSelectedSidenavFilter(filter.id)}
           >
             <Image

@@ -1,7 +1,13 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import styles from "./Button.module.css";
 
-type ButtonVariant = "primary" | "primary-light" | "secondary" | "ghost";
+type ButtonVariant =
+  | "primary"
+  | "primary-light"
+  | "secondary"
+  | "ghost"
+  | "alert"
+  | "warning";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;

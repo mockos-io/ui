@@ -108,6 +108,12 @@
     "CREATE_ACTION": "Create project",
     "CREATE_SUCCESS": "Project created successfully.",
     "CREATE_ERROR": "Could not create the project. Please try again.",
+    "EDIT_TITLE": "Edit project",
+    "EDIT_SUCCESS": "Project updated successfully.",
+    "EDIT_ERROR": "Could not update the project. Please try again.",
+    "EDIT_ADMIN_ONLY": "Only project administrators can edit this project.",
+    "SAVE_CHANGES": "Save changes",
+    "SAVING": "Saving...",
     "CLOSE_DIALOG": "Close dialog",
     "DOCS": "Docs",
     "API_STATUS": "API Status",
@@ -118,6 +124,13 @@
     "ROUTES": "Endpoints",
     "ACTIONS": "Actions for {project}",
     "EDIT": "Edit",
-    "DELETE": "Delete"
+    "DELETE": "Delete",
+    "DELETE_TITLE": "Remove Project",
+    "DELETE_CONFIRMATION": "Are you sure you want to remove the project “{project}”?",
+    "DELETE_ADDITIONAL_INFO": "This action cannot be undone. All associated mocks, documentation, and history will be permanently deleted.",
+    "DELETE_ACTION": "Remove",
+    "DELETING": "Removing...",
+    "DELETE_SUCCESS": "You left the project.",
+    "DELETE_ERROR": "Could not leave the project. Please try again."
   }
 }
