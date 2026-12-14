@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { type ReactNode, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import type { CreateProjectRequest } from "@/api/model/createProjectRequest";
@@ -17,6 +17,7 @@ type ProjectFormProps = {
   submitLabel: string;
   onCancel: () => void;
   onSubmit: (data: CreateProjectRequest) => void;
+  children?: ReactNode;
 };
 
 export default function ProjectForm({
@@ -25,6 +26,7 @@ export default function ProjectForm({
   submitLabel,
   onCancel,
   onSubmit,
+  children,
 }: ProjectFormProps) {
   const t = useTranslations();
   const schema = z.object({
@@ -79,6 +81,7 @@ export default function ProjectForm({
           disabled={isPending}
         />
       </div>
+      {children}
       <div className="flex justify-end gap-3 border-t border-(--border-color) px-6 py-4">
         <Button variant="ghost" onClick={onCancel} disabled={isPending}>
           {t("PROJECTS.CANCEL")}

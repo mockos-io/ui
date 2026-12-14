@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   type ReactNode,
   type RefObject,
@@ -12,7 +13,8 @@ import {
 type MenuItem = {
   id: string;
   label: string;
-  icon?: ReactNode;
+  iconSrc?: string;
+  color?: string;
   title?: string;
   disabled?: boolean;
   opensDialog?: boolean;
@@ -88,7 +90,7 @@ export default function Menu({
       <ul
         id={menuId}
         hidden={!isOpen}
-        className="absolute right-0 top-full z-10 mt-1 min-w-32 rounded-md border border-(--border-color) bg-(--background-color-light) p-1 text-sm text-(--primary-color) shadow-lg"
+        className="absolute right-0 top-full z-10 mt-1 min-w-32 rounded-md border border-(--border-color) bg-(--card-background) p-1 text-sm text-(--primary-color) shadow-lg"
       >
         {items.map((item) => (
           <li key={item.id}>
@@ -97,6 +99,7 @@ export default function Menu({
               aria-haspopup={item.opensDialog ? "dialog" : undefined}
               className="flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-(--button-secondary-hover) disabled:cursor-not-allowed disabled:opacity-50"
               disabled={item.disabled}
+              style={{ color: item.color }}
               title={item.title}
               onClick={() => {
                 setIsOpen(false);
@@ -104,7 +107,18 @@ export default function Menu({
                 item.onSelect();
               }}
             >
-              {item.icon}
+              {item.iconSrc &&
+                (item.color ? (
+                  <span
+                    aria-hidden="true"
+                    className="size-[18px] shrink-0 bg-current"
+                    style={{
+                      mask: `url("${item.iconSrc}") center / contain no-repeat`,
+                    }}
+                  />
+                ) : (
+                  <Image src={item.iconSrc} alt="" width={18} height={18} />
+                ))}
               <span>{item.label}</span>
             </button>
           </li>

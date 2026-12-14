@@ -143,7 +143,7 @@ function ProjectActions({ project }: { project: ProjectListItemType }) {
           {
             id: ProjectActionEnum.EDIT,
             label: t("PROJECTS.EDIT"),
-            icon: <Image src="/edit.svg" alt="" width={18} height={18} />,
+            iconSrc: "/edit.svg",
             disabled: !canEdit,
             title: canEdit ? undefined : t("PROJECTS.EDIT_ADMIN_ONLY"),
             opensDialog: true,
@@ -152,7 +152,8 @@ function ProjectActions({ project }: { project: ProjectListItemType }) {
           {
             id: ProjectActionEnum.DELETE,
             label: t("PROJECTS.DELETE"),
-            icon: <Image src="/delete.svg" alt="" width={18} height={18} />,
+            iconSrc: "/delete.svg",
+            color: "var(--alert-color)",
             opensDialog: true,
             onSelect: () => setActiveDialog(ProjectActionEnum.DELETE),
           },
