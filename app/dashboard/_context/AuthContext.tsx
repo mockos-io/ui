@@ -2,8 +2,8 @@
 
 import type { ReactNode } from "react";
 import { createContext, useContext, useEffect, useState } from "react";
-import { useGetUser } from "@/api/user";
 import type { User } from "@/api/model";
+import { useGetUser } from "@/api/user";
 import { AUTH_TOKEN_COOKIE_KEY, getCookie } from "@/lib/cookies";
 
 type DashboardContextValue = {
@@ -14,20 +14,21 @@ type DashboardContextValue = {
 const AuthContext = createContext<DashboardContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [hasToken, setHasToken] = useState(false);
+  const [hasToken, setHasToken] = useState<boolean | null>(null);
 
   useEffect(() => {
     setHasToken(Boolean(getCookie(AUTH_TOKEN_COOKIE_KEY)));
   }, []);
 
   const { data, isLoading } = useGetUser({
-    query: { enabled: hasToken },
+    query: { enabled: hasToken === true },
   });
 
   const user = data?.status === 200 ? data.data : null;
+  const isUserLoading = hasToken === null || (hasToken && isLoading);
 
   return (
-    <AuthContext.Provider value={{ user, isLoading: hasToken && isLoading }}>
+    <AuthContext.Provider value={{ user, isLoading: isUserLoading }}>
       {children}
     </AuthContext.Provider>
   );

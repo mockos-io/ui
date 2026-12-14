@@ -16,7 +16,7 @@ import { projectsSidenavFilters } from "@/constants/projects.constans";
 export default function SideNav() {
   const t = useTranslations();
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
   const {
     selectedSidenavFilter,
     setSelectedSidenavFilter,
@@ -98,16 +98,33 @@ export default function SideNav() {
         />
       </Dialog>
 
-      {user && (
+      {(isLoading || user) && (
         <div
-          className={`w-full ${collapsed ? "px-0 h-15" : "px-2"} flex justify-center items-center`}
+          className={`w-full h-15 shrink-0 ${collapsed ? "px-0" : "px-2"} flex justify-center items-center`}
         >
-          <Avatar
-            mode={collapsed ? "image" : "card"}
-            title={user.name}
-            subtitle={user.email}
-            popoverPosition="right"
-          />
+          {isLoading && !user && (
+            <div
+              aria-hidden="true"
+              className={`flex items-center motion-safe:animate-pulse ${collapsed ? "" : "h-full w-full gap-4 rounded-sm bg-(--avatar-card-background-transparent) p-2"}`}
+            >
+              <div className="size-8 shrink-0 rounded-xl bg-(--border-color)" />
+              {!collapsed && (
+                <div className="flex grow flex-col gap-1.5">
+                  <div className="h-3 w-1/2 rounded bg-(--border-color)" />
+                  <div className="h-2.5 w-3/4 rounded bg-(--border-color)" />
+                </div>
+              )}
+            </div>
+          )}
+
+          {!isLoading && user && (
+            <Avatar
+              mode={collapsed ? "image" : "card"}
+              title={user.name}
+              subtitle={user.email}
+              popoverPosition="right"
+            />
+          )}
         </div>
       )}
 
