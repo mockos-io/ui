@@ -62,6 +62,7 @@ export * from './orderByParameter';
 export * from './pageParameter';
 export * from './pageSizeParameter';
 export * from './project';
+export * from './projectDetail';
 export * from './projectList';
 export * from './projectListItem';
 export * from './registerRequest';

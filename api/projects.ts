@@ -48,6 +48,7 @@ import type {
   Message,
   NotFoundResponse,
   Project,
+  ProjectDetail,
   ProjectList,
   UnauthorizedResponse
 } from './model';
@@ -423,7 +424,149 @@ export const usePostProjects = <TError = BadRequestResponse | UnauthorizedRespon
       > => {
       return useMutation(getPostProjectsMutationOptions(options), queryClient);
     }
-    export type putProjectsProjectIdResponse200 = {
+    export type getProjectsProjectIdResponse200 = {
+  data: ProjectDetail
+  status: 200
+}
+
+export type getProjectsProjectIdResponse400 = {
+  data: BadRequestResponse
+  status: 400
+}
+
+export type getProjectsProjectIdResponse401 = {
+  data: UnauthorizedResponse
+  status: 401
+}
+
+export type getProjectsProjectIdResponse404 = {
+  data: NotFoundResponse
+  status: 404
+}
+
+export type getProjectsProjectIdResponseSuccess = (getProjectsProjectIdResponse200) & {
+  headers: Headers;
+};
+export type getProjectsProjectIdResponseError = (getProjectsProjectIdResponse400 | getProjectsProjectIdResponse401 | getProjectsProjectIdResponse404) & {
+  headers: Headers;
+};
+
+export type getProjectsProjectIdResponse = (getProjectsProjectIdResponseSuccess | getProjectsProjectIdResponseError)
+
+export const getGetProjectsProjectIdUrl = (projectId: number,) => {
+
+
+
+
+  return `/projects/${projectId}`
+}
+
+/**
+ * Returns a project you are a verified member of.
+ * @summary Get a project
+ */
+export const getProjectsProjectId = async (projectId: number, options?: Parameters<typeof fetcher>[1]): Promise<getProjectsProjectIdResponse> => {
+
+  return fetcher<getProjectsProjectIdResponse>(getGetProjectsProjectIdUrl(projectId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetProjectsProjectIdQueryKey = (projectId: number,) => {
+    return [
+    `/projects/${projectId}`
+    ] as const;
+    }
+
+
+export const getGetProjectsProjectIdQueryOptions = <TData = Awaited<ReturnType<typeof getProjectsProjectId>>, TError = BadRequestResponse | UnauthorizedResponse | NotFoundResponse>(projectId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProjectsProjectId>>, TError, TData>>, request?: SecondParameter<typeof fetcher>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetProjectsProjectIdQueryKey(projectId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProjectsProjectId>>> = ({ signal }) => getProjectsProjectId(projectId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: projectId !== null && projectId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProjectsProjectId>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetProjectsProjectIdQueryResult = NonNullable<Awaited<ReturnType<typeof getProjectsProjectId>>>
+export type GetProjectsProjectIdQueryError = BadRequestResponse | UnauthorizedResponse | NotFoundResponse
+
+
+/**
+ * Returns a project you are a verified member of.
+ * @summary Get a project
+ */
+export function useGetProjectsProjectId<TData = Awaited<ReturnType<typeof getProjectsProjectId>>, TError = BadRequestResponse | UnauthorizedResponse | NotFoundResponse>(
+ projectId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProjectsProjectId>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getProjectsProjectId>>,
+          TError,
+          Awaited<ReturnType<typeof getProjectsProjectId>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns a project you are a verified member of.
+ * @summary Get a project
+ */
+export function useGetProjectsProjectId<TData = Awaited<ReturnType<typeof getProjectsProjectId>>, TError = BadRequestResponse | UnauthorizedResponse | NotFoundResponse>(
+ projectId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProjectsProjectId>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getProjectsProjectId>>,
+          TError,
+          Awaited<ReturnType<typeof getProjectsProjectId>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns a project you are a verified member of.
+ * @summary Get a project
+ */
+export function useGetProjectsProjectId<TData = Awaited<ReturnType<typeof getProjectsProjectId>>, TError = BadRequestResponse | UnauthorizedResponse | NotFoundResponse>(
+ projectId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProjectsProjectId>>, TError, TData>>, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns a project you are a verified member of.
+ * @summary Get a project
+ */
+export function useGetProjectsProjectId<TData = Awaited<ReturnType<typeof getProjectsProjectId>>, TError = BadRequestResponse | UnauthorizedResponse | NotFoundResponse>(
+ projectId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProjectsProjectId>>, TError, TData>>, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetProjectsProjectIdQueryOptions(projectId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type putProjectsProjectIdResponse200 = {
   data: Project
   status: 200
 }
