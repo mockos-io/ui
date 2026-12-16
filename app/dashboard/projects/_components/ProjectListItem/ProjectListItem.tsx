@@ -2,6 +2,7 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { MemberRole } from "@/api/model/memberRole";
@@ -27,9 +28,13 @@ export default function ProjectListItem({
   const t = useTranslations();
 
   return (
-    <div className="rounded-lg border border-(--border-color) bg-(--card-background) p-4 flex flex-col gap-4">
-      <div className="flex items-start gap-2">
-        <div className="flex min-w-0 flex-1 flex-col">
+    <div className="relative flex rounded-lg border border-(--border-color) bg-(--card-background)">
+      <Link
+        href={`/dashboard/projects/${project.id}`}
+        aria-label={project.name}
+        className="flex min-w-0 flex-1 flex-col gap-4 rounded-lg p-4 focus-visible:outline-2 focus-visible:outline-(--secondary-color-light)"
+      >
+        <div className="flex flex-col pr-9">
           <span className="wrap-anywhere text-(--primary-color) text-2xl">
             {project.name}
           </span>
@@ -37,47 +42,50 @@ export default function ProjectListItem({
             {project.role}
           </span>
         </div>
-        <ProjectActions project={project} />
-      </div>
 
-      {project.forkedFromId && (
-        <div className="w-fit flex items-center gap-1 rounded-sm border border-[#C0C1FF33] bg-[#C0C1FF1A] px-1 font-(family-name:--font-jetbrains-mono) text-[#C0C1FF] text-[11px]">
-          <Image
-            className="h-3 w-3"
-            src="/fork-right.svg"
-            alt="Fork"
-            width={8}
-            height={8}
-          />
-          {project.forkedFromName}
-        </div>
-      )}
-
-      <div className="flex grow w-full">
-        {project.description && (
-          <span className="text-(--primary-color-low) text-sm">
-            {project.description}
-          </span>
+        {project.forkedFromId && (
+          <div className="w-fit flex items-center gap-1 rounded-sm border border-[#C0C1FF33] bg-[#C0C1FF1A] px-1 font-(family-name:--font-jetbrains-mono) text-[#C0C1FF] text-[11px]">
+            <Image
+              className="h-3 w-3"
+              src="/fork-right.svg"
+              alt="Fork"
+              width={8}
+              height={8}
+            />
+            {project.forkedFromName}
+          </div>
         )}
-      </div>
 
-      <div className="flex w-full flex-col gap-2">
-        <Divider />
-        <div className="w-full flex items-center gap-1">
-          <Image
-            className="h-4 w-4"
-            src="/route.svg"
-            alt="Roue"
-            width={16}
-            height={16}
-          />
-          <span className="text-(--primary-color-low) text-sm ">
-            {project.routesCount}
-          </span>
-          <span className="text-(--primary-color-low) text-sm ">
-            {t("PROJECTS.ROUTES")}
-          </span>
+        <div className="flex grow w-full">
+          {project.description && (
+            <span className="text-(--primary-color-low) text-sm">
+              {project.description}
+            </span>
+          )}
         </div>
+
+        <div className="flex w-full flex-col gap-2">
+          <Divider />
+          <div className="w-full flex items-center gap-1">
+            <Image
+              className="h-4 w-4"
+              src="/route.svg"
+              alt="Roue"
+              width={16}
+              height={16}
+            />
+            <span className="text-(--primary-color-low) text-sm ">
+              {project.routesCount}
+            </span>
+            <span className="text-(--primary-color-low) text-sm ">
+              {t("PROJECTS.ROUTES")}
+            </span>
+          </div>
+        </div>
+      </Link>
+
+      <div className="absolute top-4 right-4">
+        <ProjectActions project={project} />
       </div>
     </div>
   );
