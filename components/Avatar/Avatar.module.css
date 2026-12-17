@@ -51,6 +51,7 @@
   border: 0;
   background: transparent;
   outline: none;
+  cursor: pointer;
 }
 
 .popoverWrapper:focus-visible .image {
@@ -105,17 +106,43 @@
   border: 0.375rem solid transparent;
 }
 
-.popoverWrapper.popoverbottom .popover {
+.popoverWrapper.popoverbottom-end {
+  align-self: stretch;
+  align-items: center;
+}
+
+.popoverWrapper.popoverbottom .popover,
+.popoverWrapper.popoverbottom-end .popover {
   top: calc(100% + 0.5rem);
+}
+
+.popoverWrapper.popoverbottom .popover {
   left: 50%;
   transform: translateX(-50%);
 }
 
-.popoverWrapper.popoverbottom .popover::before {
+.popoverWrapper.popoverbottom-end .popover {
+  right: 0;
+}
+
+.popoverWrapper.popoverbottom-end .card {
+  min-width: 0;
+}
+
+.popoverWrapper.popoverbottom .popover::before,
+.popoverWrapper.popoverbottom-end .popover::before {
   bottom: 100%;
-  left: 50%;
   border-bottom-color: var(--avatar-card-background);
+}
+
+.popoverWrapper.popoverbottom .popover::before {
+  left: 50%;
   transform: translateX(-50%);
+}
+
+.popoverWrapper.popoverbottom-end .popover::before {
+  right: 1rem;
+  transform: translateX(50%);
 }
 
 .popoverWrapper.popovertop .popover {

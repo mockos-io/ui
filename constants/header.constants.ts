@@ -1,16 +1,21 @@
 import type { HeaderButtonType } from "@/types/header.types";
 
-export const HEADER_BUTTONS: HeaderButtonType[] = [
+export const PROJECTS_HEADER_BUTTON: HeaderButtonType = {
+  title: "PROJECTS",
+  route: "/dashboard/projects",
+};
+
+export const PROJECT_HEADER_BUTTONS: HeaderButtonType[] = [
   {
-    title: "HEADER.PROJECTS",
-    route: "/dashboard/projects",
+    title: "ENDPOINTS",
+    route: "endpoints",
   },
   {
-    title: "HEADER.ENDPOINTS",
-    route: "/dashboard/endpoints",
+    title: "TOKENS",
+    route: "tokens",
   },
   {
-    title: "HEADER.MEMBERS",
-    route: "/dashboard/members",
+    title: "MEMBERS",
+    route: "members",
   },
 ];

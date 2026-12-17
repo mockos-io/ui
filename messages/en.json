@@ -87,6 +87,7 @@
   "HEADER": {
     "PROJECTS": "Projects",
     "ENDPOINTS": "Endpoints",
+    "TOKENS": "Tokens",
     "MEMBERS": "Members"
   },
   "PROJECTS": {

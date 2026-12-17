@@ -7,7 +7,7 @@ type AvatarProps = {
   mode?: "card" | "image";
   title?: string;
   subtitle?: string;
-  popoverPosition?: "top" | "bottom" | "left" | "right";
+  popoverPosition?: "top" | "bottom" | "bottom-end" | "left" | "right";
 };
 
 export default function Avatar({
