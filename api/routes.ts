@@ -649,7 +649,8 @@ export const getDeleteProjectsProjectIdRoutesRouteIdUrl = (projectId: number,
 }
 
 /**
- * Deletes a route or folder and everything inside it. Only editors and administrators can do this.
+ * Deletes a route or folder. Routes inside a deleted folder are moved to
+ * the top level. Only editors and administrators can do this.
  * @summary Delete a route or folder
  */
 export const deleteProjectsProjectIdRoutesRouteId = async (projectId: number,
@@ -703,7 +704,8 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type DeleteProjectsProjectIdRoutesRouteIdMutationVariables = {projectId: number;routeId: number}
 
     /**
- * Deletes a route or folder and everything inside it. Only editors and administrators can do this.
+ * Deletes a route or folder. Routes inside a deleted folder are moved to
+ * the top level. Only editors and administrators can do this.
  * @summary Delete a route or folder
  */
 export const useDeleteProjectsProjectIdRoutesRouteId = <TError = UnauthorizedResponse | ForbiddenResponse | NotFoundResponse,

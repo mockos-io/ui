@@ -1,0 +1,158 @@
+.card {
+  width: 100%;
+  display: flex;
+  height: 3.75rem;
+  padding: 0.5rem;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--avatar-card-background-transparent);
+  border-radius: 0.25rem;
+}
+
+.image {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+}
+
+.text {
+  flex-grow: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.title {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--primary-color);
+  font-size: var(0.875rem);
+}
+
+.subtitle {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--primary-color-low);
+  font-size: 0.688rem;
+}
+
+.popoverWrapper {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.popoverWrapper:focus-visible .image {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.popover {
+  position: absolute;
+  z-index: 20;
+  width: max-content;
+  max-width: 10rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.popoverWrapper:hover .popover,
+.popoverWrapper:focus .popover,
+.popoverWrapper:focus-within .popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.popover .card {
+  width: max-content;
+  min-width: fit-content;
+  max-width: 100%;
+  gap: 1rem;
+  padding-inline: 1rem;
+  background-color: var(--avatar-card-background);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 25%);
+}
+
+.popover .text {
+  flex-grow: 0;
+  text-align: left;
+}
+
+.popover .title,
+.popover .subtitle {
+  width: auto;
+}
+
+.popover::before {
+  position: absolute;
+  width: 0;
+  height: 0;
+  content: "";
+  border: 0.375rem solid transparent;
+}
+
+.popoverWrapper.popoverbottom .popover {
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.popoverWrapper.popoverbottom .popover::before {
+  bottom: 100%;
+  left: 50%;
+  border-bottom-color: var(--avatar-card-background);
+  transform: translateX(-50%);
+}
+
+.popoverWrapper.popovertop .popover {
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.popoverWrapper.popovertop .popover::before {
+  top: 100%;
+  left: 50%;
+  border-top-color: var(--avatar-card-background);
+  transform: translateX(-50%);
+}
+
+.popoverWrapper.popoverleft .popover {
+  right: calc(100% + 0.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.popoverWrapper.popoverleft .popover::before {
+  top: 50%;
+  left: 100%;
+  border-left-color: var(--avatar-card-background);
+  transform: translateY(-50%);
+}
+
+.popoverWrapper.popoverright .popover {
+  left: calc(100% + 0.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.popoverWrapper.popoverright .popover::before {
+  top: 50%;
+  right: 100%;
+  border-right-color: var(--avatar-card-background);
+  transform: translateY(-50%);
+}

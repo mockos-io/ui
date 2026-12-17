@@ -17,6 +17,16 @@
   background-color: var(--button-primary-hover);
 }
 
+.primary-light {
+  border-color: transparent;
+  background-color: var(--button-primary-background);
+  color: var(--primary-color);
+}
+
+.primary-light:hover {
+  background-color: var(--button-primary-hover);
+}
+
 .secondary {
   border: 1px solid var(--button-secondary-border);
   background-color: var(--button-secondary-background);
@@ -35,4 +45,24 @@
 
 .ghost:hover {
   background-color: var(--button-secondary-hover);
+}
+
+.alert {
+  --button-status-color: var(--alert-color);
+}
+
+.warning {
+  --button-status-color: var(--warning-color);
+}
+
+.alert,
+.warning {
+  border-color: transparent;
+  background-color: var(--button-status-color);
+  color: var(--background-color);
+}
+
+.alert:hover:not(:disabled),
+.warning:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--button-status-color) 85%, white);
 }

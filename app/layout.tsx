@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
-import QueryProvider from "@/providers/QueryProvider";
 import { ToastProvider } from "@/components/Toast";
+import QueryProvider from "@/providers/QueryProvider";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"] });
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+});
 
 export const metadata: Metadata = {
   title: "Mockos",
@@ -22,7 +26,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <body className={geist.className}>
+      <body className={`${geist.className} ${jetBrainsMono.variable}`}>
         <QueryProvider>
           <NextIntlClientProvider>
             <ToastProvider>{children}</ToastProvider>

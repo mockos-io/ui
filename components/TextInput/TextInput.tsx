@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { type InputHTMLAttributes, type Ref, useMemo, useState } from "react";
 
 type TextInputProps = {
-  title: string;
+  title?: string;
   value?: string;
   onChange?: (value: string) => void;
   name?: string;
@@ -14,6 +14,7 @@ type TextInputProps = {
     ref?: Ref<HTMLInputElement>;
   };
   placeholder?: string;
+  icon?: string;
   disabled?: boolean;
   helperText?: string;
   error?: string;
@@ -29,6 +30,7 @@ export default function TextInput({
   type = "text",
   inputProps,
   placeholder,
+  icon,
   disabled,
   helperText,
   error,
@@ -71,9 +73,19 @@ export default function TextInput({
           placeholder={placeholder}
           disabled={disabled}
           onChange={(event) => onChange?.(event.target.value)}
-          className={`w-full rounded-sm border ${error ? "border-(--error-color)" : "border-(--text-input-border)"} bg-(--text-input-background) px-4 py-2 text-(--primary-color) outline-none focus:ring-2 focus:ring-(--text-input-focus) ${type === "password" ? "pr-11" : ""}`}
+          className={`w-full rounded-sm border ${error ? "border-(--error-color)" : "border-(--text-input-border)"} bg-(--text-input-background) ${icon ? "pl-11" : "px-4"} py-2 text-(--primary-color) outline-none focus:ring-2 focus:ring-(--text-input-focus) ${type === "password" ? "pr-11" : ""}`}
           {...inputProps}
         />
+        {icon && (
+          <Image
+            src={icon}
+            alt=""
+            aria-hidden="true"
+            width={20}
+            height={20}
+            className="pointer-events-none absolute inset-y-0 left-3 my-auto h-5 w-5"
+          />
+        )}
         {type === "password" && (
           <button
             type="button"

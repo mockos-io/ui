@@ -17,18 +17,23 @@
  * OpenAPI spec version: 3.0.0
  */
 import {
+  useInfiniteQuery,
   useMutation,
   useQuery
 } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
+  DefinedUseInfiniteQueryResult,
   DefinedUseQueryResult,
+  InfiniteData,
   MutationFunction,
   QueryClient,
   QueryFunction,
   QueryKey,
   UndefinedInitialDataOptions,
+  UseInfiniteQueryOptions,
+  UseInfiniteQueryResult,
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
@@ -148,11 +153,96 @@ export const getProjects = async (params?: GetProjectsParams, options?: Paramete
 
 
 
+export const getGetProjectsInfiniteQueryKey = (params?: GetProjectsParams,) => {
+    return [
+    'infinite', `/projects`, ...(params ? [params] : [])
+    ] as const;
+    }
+
 export const getGetProjectsQueryKey = (params?: GetProjectsParams,) => {
     return [
     `/projects`, ...(params ? [params] : [])
     ] as const;
     }
+
+
+export const getGetProjectsInfiniteQueryOptions = <TData = InfiniteData<Awaited<ReturnType<typeof getProjects>>, GetProjectsParams['page']>, TError = BadRequestResponse | UnauthorizedResponse>(params?: GetProjectsParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getProjects>>, TError, TData, QueryKey, GetProjectsParams['page']>>, request?: SecondParameter<typeof fetcher>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetProjectsInfiniteQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProjects>>, QueryKey, GetProjectsParams['page']> = ({ signal, pageParam }) => getProjects({...params, 'page': pageParam ?? params?.['page']}, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseInfiniteQueryOptions<Awaited<ReturnType<typeof getProjects>>, TError, TData, QueryKey, GetProjectsParams['page']> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetProjectsInfiniteQueryResult = NonNullable<Awaited<ReturnType<typeof getProjects>>>
+export type GetProjectsInfiniteQueryError = BadRequestResponse | UnauthorizedResponse
+
+
+/**
+ * Returns the projects you are a verified member of, paginated.
+ * @summary List your projects
+ */
+export function useGetProjectsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getProjects>>, GetProjectsParams['page']>, TError = BadRequestResponse | UnauthorizedResponse>(
+ params: undefined |  GetProjectsParams, options: { query:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getProjects>>, TError, TData, QueryKey, GetProjectsParams['page']>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getProjects>>,
+          TError,
+          Awaited<ReturnType<typeof getProjects>>, QueryKey
+        > , 'initialData'
+      >, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns the projects you are a verified member of, paginated.
+ * @summary List your projects
+ */
+export function useGetProjectsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getProjects>>, GetProjectsParams['page']>, TError = BadRequestResponse | UnauthorizedResponse>(
+ params?: GetProjectsParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getProjects>>, TError, TData, QueryKey, GetProjectsParams['page']>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getProjects>>,
+          TError,
+          Awaited<ReturnType<typeof getProjects>>, QueryKey
+        > , 'initialData'
+      >, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns the projects you are a verified member of, paginated.
+ * @summary List your projects
+ */
+export function useGetProjectsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getProjects>>, GetProjectsParams['page']>, TError = BadRequestResponse | UnauthorizedResponse>(
+ params?: GetProjectsParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getProjects>>, TError, TData, QueryKey, GetProjectsParams['page']>>, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns the projects you are a verified member of, paginated.
+ * @summary List your projects
+ */
+export function useGetProjectsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getProjects>>, GetProjectsParams['page']>, TError = BadRequestResponse | UnauthorizedResponse>(
+ params?: GetProjectsParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getProjects>>, TError, TData, QueryKey, GetProjectsParams['page']>>, request?: SecondParameter<typeof fetcher>}
+ , queryClient?: QueryClient
+ ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetProjectsInfiniteQueryOptions(params,options)
+
+  const query = useInfiniteQuery(queryOptions, queryClient) as  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
 
 
 export const getGetProjectsQueryOptions = <TData = Awaited<ReturnType<typeof getProjects>>, TError = BadRequestResponse | UnauthorizedResponse>(params?: GetProjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProjects>>, TError, TData>>, request?: SecondParameter<typeof fetcher>}

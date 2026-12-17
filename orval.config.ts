@@ -13,6 +13,14 @@ export default defineConfig({
       clean: true,
       override: {
         useTypeOverInterfaces: false,
+        operations: {
+          GetProjects: {
+            query: {
+              useInfinite: true,
+              useInfiniteQueryParam: "page",
+            },
+          },
+        },
         mutator: {
           path: "./lib/api-fetcher.ts",
           name: "fetcher",
