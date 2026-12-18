@@ -134,5 +134,10 @@
     "DELETE_SUCCESS": "You left the project.",
     "DELETE_ERROR": "Could not leave the project. Please try again.",
     "EDIT_INFO": "Project names must be unique within your workspace."
+  },
+  "ENDPOINTS": {
+    "TITLE": "Endpoints",
+    "IMPORT": "Import",
+    "FILTER": "Filter endpoints..."
   }
 }
