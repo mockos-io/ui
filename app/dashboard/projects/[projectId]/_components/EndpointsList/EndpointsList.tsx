@@ -7,11 +7,13 @@ import Button from "@/components/Button";
 import Divider from "@/components/Divider";
 import TextInput from "@/components/TextInput";
 import useDebouncedState from "@/hooks/useDebouncedState";
+import CreateEndpointDialog from "../CreateEndpointDialog";
 
 export default function EndpointsList() {
   const t = useTranslations();
 
   const [searchText, setSearchText] = useState("");
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
 
   const updateSearch = useCallback((value: string) => {
     setSearchText(value);
@@ -47,11 +49,14 @@ export default function EndpointsList() {
           <Button
             variant="secondary"
             className="size-10.5 shrink-0 rounded-none! p-0!"
+            onClick={() => {
+              setIsCreateDialogOpen(true);
+            }}
           >
             <Image
               className="size-5"
               src="/add.svg"
-              alt="add endpoint"
+              alt="add route"
               width={20}
               height={20}
             />
@@ -69,6 +74,13 @@ export default function EndpointsList() {
       </div>
       <Divider className="my-4" />
       <div className="flex w-full grow overflow-auto flex-col"></div>
+      {isCreateDialogOpen && (
+        <CreateEndpointDialog
+          onClose={() => {
+            setIsCreateDialogOpen(false);
+          }}
+        />
+      )}
     </aside>
   );
 }

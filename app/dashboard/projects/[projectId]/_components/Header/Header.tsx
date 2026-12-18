@@ -37,7 +37,7 @@ export default function Header() {
 
   return (
     <header className="w-full h-16 flex pl-6 pr-6 items-center border-b border-(--border-color)">
-      <Link href="/public" className="shrink-0">
+      <Link href="/dashboard/projects" className="shrink-0">
         <Image
           className="h-10 w-10"
           src="/mockos-logo.svg"

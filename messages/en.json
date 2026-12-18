@@ -138,6 +138,25 @@
   "ENDPOINTS": {
     "TITLE": "Endpoints",
     "IMPORT": "Import",
-    "FILTER": "Filter endpoints..."
+    "FILTER": "Filter endpoints...",
+    "CREATE_ACTION": "Create Endpoint",
+    "CREATE_TITLE": "Create New Endpoint",
+    "CREATING": "Creating...",
+    "TYPE": "Endpoint type",
+    "ROUTE": "Route",
+    "FOLDER": "Folder",
+    "NAME": "Endpoint name",
+    "NAME_PLACEHOLDER": "e.g. Get User Profile",
+    "FOLDER_NAME": "Folder name",
+    "FOLDER_NAME_PLACEHOLDER": "e.g. Auth",
+    "METHOD": "Method",
+    "PATH": "Path",
+    "PATH_PLACEHOLDER": "/api/v1/user",
+    "ENABLED": "Enabled",
+    "ENABLED_SUBTITLE": "Endpoint will be active immediately",
+    "INVALID_PATH": "Enter a valid path starting with /.",
+    "ROUTE_CREATED": "Endpoint created successfully.",
+    "FOLDER_CREATED": "Folder created successfully.",
+    "CREATE_ERROR": "Could not create the endpoint or folder. Please try again."
   }
 }

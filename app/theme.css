@@ -24,6 +24,8 @@
 
   --button-ghost-foreground: var(--primary-color);
 
+  --control-selected-background: #333539;
+
   --text-input-background: #1e2024;
   --text-input-border: #333539;
   --text-input-focus: #464554;
