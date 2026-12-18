@@ -1,20 +1,48 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useMemo } from "react";
+import { useGetProjectsInfinite } from "@/api/projects";
 import ProjectListItem from "@/app/dashboard/projects/_components/ProjectListItem";
 import { useProjects } from "@/app/dashboard/projects/_context/ProjectsContext";
 import useInfiniteScroll from "@/hooks/useInfiniteScroll";
 
 export default function ProjectList() {
   const t = useTranslations();
+  const { searchText } = useProjects();
+
   const {
-    projects,
+    data,
     isLoading,
     isError,
     isFetchingNextPage,
     hasNextPage,
     fetchNextPage,
-  } = useProjects();
+  } = useGetProjectsInfinite(
+    { search: searchText, pageSize: 20 },
+    {
+      query: {
+        initialPageParam: 0,
+        getNextPageParam: (lastPage, pages) => {
+          if (lastPage.status !== 200) return undefined;
+          const loaded = pages.reduce(
+            (count, page) =>
+              count + (page.status === 200 ? page.data.projects.length : 0),
+            0,
+          );
+          return loaded < lastPage.data.total ? pages.length : undefined;
+        },
+      },
+    },
+  );
+
+  const projects = useMemo(
+    () =>
+      data?.pages.flatMap((page) =>
+        page.status === 200 ? page.data.projects : [],
+      ) ?? [],
+    [data],
+  );
 
   const sentinelRef = useInfiniteScroll({
     enabled: hasNextPage && !isFetchingNextPage,
