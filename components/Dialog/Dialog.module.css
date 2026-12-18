@@ -26,7 +26,7 @@
   overflow: auto;
   border: 1px solid var(--border-color);
   border-radius: 0.5rem;
-  background: var(--background-color-light);
+  background: var(--card-background);
   box-shadow: 0 1rem 3rem rgb(0 0 0 / 35%);
 }
 

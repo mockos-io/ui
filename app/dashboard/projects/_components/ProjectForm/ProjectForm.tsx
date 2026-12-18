@@ -10,6 +10,7 @@ import type { Project } from "@/api/model/project";
 import Button from "@/components/Button";
 import TextArea from "@/components/TextArea";
 import TextInput from "@/components/TextInput";
+import { InputVariant } from "@/enums/input-variant.enum";
 
 type ProjectFormProps = {
   initialValues?: Pick<Project, "name" | "description">;
@@ -67,6 +68,7 @@ export default function ProjectForm({
         <TextInput
           title={t("PROJECTS.PROJECT_NAME")}
           name="name"
+          variant={InputVariant.PAGE}
           placeholder={t("PROJECTS.PROJECT_NAME_PLACEHOLDER")}
           inputProps={{ ...register("name"), maxLength: 100 }}
           error={errors.name?.message}
@@ -75,6 +77,7 @@ export default function ProjectForm({
         <TextArea
           title={t("PROJECTS.PROJECT_DESCRIPTION")}
           name="description"
+          variant={InputVariant.PAGE}
           placeholder={t("PROJECTS.PROJECT_DESCRIPTION_PLACEHOLDER")}
           inputProps={{ ...register("description"), maxLength: 500 }}
           error={errors.description?.message}
